@@ -1,11 +1,13 @@
-"""Display of the stick recommendation.
+"""
+Display of the stick recommendation.
 
-Author: Jacob Therrien
+Print the recommended stick in a readable format.
+
 """
 
 
 def show_recommendation(stick):
-    """Print the recommended stick in a readable format.
+    """
 
     Args:
         stick (dict): The recommendation returned by recommend_stick(),

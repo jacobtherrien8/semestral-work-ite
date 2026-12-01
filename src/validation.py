@@ -52,7 +52,7 @@ def validate_age(age):
     """
     if age < MIN_AGE or age > MAX_AGE:
         raise ValueError(
-            f"Age of {age} years is outside the supported range.\n"
+            f"Age of {age} years ols is outside the supported range.\n"
             f"Age must be between {MIN_AGE} and {MAX_AGE} years."
         )
     return age
