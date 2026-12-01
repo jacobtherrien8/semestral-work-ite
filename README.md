@@ -74,9 +74,8 @@ The rules and formulas are described in [docs/notes.md](docs/notes.md).
 
 ## Project structure
 ```mermaid
-%%{init: {'theme':'neutral'}}%%
 flowchart TD
-    startNode((" ")) --> showTitle("Show the title and<br>#quot;Press e to exit#quot;")
+    startNode(("Start")) --> showTitle("Show the title and<br>Press e to exit")
     showTitle --> askQ
 
     subgraph inputpy ["input.py"]
@@ -89,8 +88,8 @@ flowchart TD
         allDone -- no --> askQ
     end
 
-    isExit -- yes --> stopped("Print #quot;Hockey recommendation stopped.#quot;")
-    stopped --> endStop(((" ")))
+    isExit -- yes --> stopped("Print: Hockey recommendation stopped.")
+    stopped --> endStop(("End"))
 
     allDone -- yes --> computeLength
 
@@ -105,13 +104,9 @@ flowchart TD
         printStick("Print the recommended stick")
     end
 
-    printStick --> endMain(((" ")))
-
-    classDef startStyle fill:#000,stroke:#000
-    classDef endStyle fill:#000,stroke:#fff,stroke-width:3px
-    class startNode startStyle
-    class endStop,endMain endStyle
+    printStick --> endMain(("End"))
 ```
+
 
 ## Limitations
 - The length and flex rules are approximations based on common sizing advice. They are not an official formula from a manufacturer.
