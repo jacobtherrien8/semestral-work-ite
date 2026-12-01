@@ -73,23 +73,44 @@ The testing approach and the examples used are explained in [docs/tests.md](docs
 The rules and formulas are described in [docs/notes.md](docs/notes.md).
 
 ## Project structure
-```
-semestral-work-ite/
-├── main.py              starts the program
-├── test_main.py         runs all the tests
-├── src/
-│   ├── input.py         asks the questions
-│   ├── validation.py    checks the answers
-│   ├── converter.py     converts lbs to kg
-│   ├── length.py        stick length
-│   ├── flex.py          stick flex
-│   ├── style.py         kick point and curve
-│   ├── recommender.py   combines all the results
-│   └── display.py       prints the recommendation
-├── tests/               one test file per file in src
-└── docs/
-    ├── notes.md         specification (rules and formulas)
-    └── tests.md         testing description
+```mermaid
+%%{init: {'theme':'neutral'}}%%
+flowchart TD
+    startNode((" ")) --> showTitle("Show the title and<br>#quot;Press e to exit#quot;")
+    showTitle --> askQ
+
+    subgraph inputpy ["input.py"]
+        askQ("Ask the next question") --> isExit{"Answer is e?"}
+        isExit -- no --> isValid{"Answer valid?"}
+        isValid -- no --> showError("Show the error message<br>and ask again")
+        showError --> askQ
+        isValid -- yes --> saveAnswer("Save the answer<br>(lbs converted to kg)")
+        saveAnswer --> allDone{"All 8 questions<br>answered?"}
+        allDone -- no --> askQ
+    end
+
+    isExit -- yes --> stopped("Print #quot;Hockey recommendation stopped.#quot;")
+    stopped --> endStop(((" ")))
+
+    allDone -- yes --> computeLength
+
+    subgraph recommenderpy ["recommender.py"]
+        computeLength("Compute the length<br>(length.py)") --> computeFlex("Compute the flex<br>(flex.py)")
+        computeFlex --> chooseStyle("Choose the kick point and curve<br>(style.py)")
+    end
+
+    chooseStyle --> printStick
+
+    subgraph displaypy ["display.py"]
+        printStick("Print the recommended stick")
+    end
+
+    printStick --> endMain(((" ")))
+
+    classDef startStyle fill:#000,stroke:#000
+    classDef endStyle fill:#000,stroke:#fff,stroke-width:3px
+    class startNode startStyle
+    class endStop,endMain endStyle
 ```
 
 ## Limitations
