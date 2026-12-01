@@ -1,4 +1,4 @@
-"""Tests for src/style.py.
+"""
 
 Testing strategy:
     1. every valid style   -> must give the kick point / curve from the

@@ -1,4 +1,4 @@
-"""Tests for src/converter.py.
+"""
 
 Testing strategy:
     1. a known conversion        -> 1 lb must give exactly 0.453592 kg

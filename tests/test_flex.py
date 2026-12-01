@@ -1,4 +1,4 @@
-"""Tests for src/flex.py.
+"""
 
 Testing strategy:
     1. the 3 rounding rules -> stiff rounds UP, soft rounds DOWN,

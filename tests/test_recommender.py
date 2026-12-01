@@ -1,4 +1,4 @@
-"""Tests for src/recommender.py.
+"""
 
 Testing strategy: integration testing.
 recommend_stick() combines length.py, flex.py and style.py, so these tests

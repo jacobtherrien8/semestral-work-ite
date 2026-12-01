@@ -1,4 +1,4 @@
-"""Tests for src/validation.py.
+"""
 
 Testing strategy: boundary value testing.
 For each numeric input (height, weight, age), the tests check:
