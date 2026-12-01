@@ -1,9 +1,10 @@
-"""Ask the user for their information, repeating each question until valid.
-
-The user can type "e" at any question to exit the program.
-
-Author: Jacob Therrien
 """
+Input of user information
+
+Ask the user for their information and will repeat each question until it is valid.
+The user can type "e" at any question to exit the program.
+"""
+
 from src.converter import convert_lbs_to_kg
 from src.validation import (
     FLEX_PREFERENCES,
@@ -20,7 +21,7 @@ EXIT_KEY = "e"
 
 
 class ExitProgram(Exception):
-    """Signal raised when the user types the exit key."""
+    """Signal raised when the user types the exit key (e)."""
 
 
 def ask(question):
@@ -55,7 +56,7 @@ def read_number(question):
         try:
             return float(answer)
         except ValueError:
-            print("Please enter a number, for example 180.")
+            print("Please enter a number")
 
 
 def ask_age():
@@ -65,7 +66,7 @@ def ask_age():
         int: The validated age.
     """
     while True:
-        age = int(read_number("Age: "))
+        age = int(read_number("How old are you? "))
         try:
             return validate_age(age)
         except ValueError as error:
@@ -79,7 +80,7 @@ def ask_height():
         float: The validated height in cm.
     """
     while True:
-        height = read_number("Height (cm): ")
+        height = read_number("What is your height in cm? ")
         try:
             return validate_height(height)
         except ValueError as error:
@@ -93,7 +94,7 @@ def ask_unit():
         str: "kg" or "lbs".
     """
     while True:
-        answer = ask("Weight unit? 1 = kg, 2 = lbs: ")
+        answer = ask("Do you want to give your weight in kg or lbs? (1 = kg, 2 = lbs) ")
         if answer == "1":
             return "kg"
         if answer == "2":
@@ -109,7 +110,7 @@ def ask_weight_kg():
     """
     unit = ask_unit()
     while True:
-        weight = read_number(f"Weight ({unit}): ")
+        weight = read_number(f"What is your weight in {unit}? ")
         weight_kg = convert_lbs_to_kg(weight, unit)
         try:
             return validate_weight(weight_kg)
@@ -150,16 +151,15 @@ def ask_player_info():
         "height_cm": ask_height(),
         "weight_kg": ask_weight_kg(),
         "position": ask_choice(
-            "Position (forward/defense): ", POSITIONS, "Position"),
+            "What position do you play? (forward/defense) ",
+            POSITIONS, "Position"),
         "style": ask_choice(
-            "Style (sniper/playmaker/power): ", STYLES, "Style"),
+            "What is your playing style? (sniper/playmaker/power) ",
+            STYLES, "Style"),
         "length_preference": ask_choice(
-            "Stick length (short/normal/long): ", LENGTH_PREFERENCES, "Length preference"),
+            "Do you prefer a short, normal or long stick? ",
+            LENGTH_PREFERENCES, "Length preference"),
         "flex_preference": ask_choice(
-            "Flex (soft/normal/stiff): ", FLEX_PREFERENCES, "Flex preference"),
+            "Do you prefer a soft, normal or stiff flex? ",
+            FLEX_PREFERENCES, "Flex preference"),
     }
-
-
-
-
-    
